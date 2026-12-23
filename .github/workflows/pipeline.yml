@@ -15,6 +15,22 @@ jobs:
   build-e-testes:
     runs-on: ubuntu-latest
 
+    # Sobe o PostgreSQL temporário exatamente igual ao seu docker-compose.yaml
+    services:
+      postgres:
+        image: postgres:latest
+        env:
+          POSTGRES_DB: perfil_db
+          POSTGRES_USER: h2
+          POSTGRES_PASSWORD: h2
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: 1. Baixar o código do repositório
         uses: actions/checkout@v4
@@ -29,5 +45,9 @@ jobs:
       - name: 3. Dar permissão de execução ao Maven Wrapper
         run: chmod +x mvnw
 
-      - name: 4. Compilar e rodar testes (H2 em memória)
+      - name: 4. Compilar e rodar testes
         run: ./mvnw test
+
+      - name: 5. Mostrar detalhes caso algum teste falhe
+        if: failure()
+        run: cat target/surefire-reports/*.txt

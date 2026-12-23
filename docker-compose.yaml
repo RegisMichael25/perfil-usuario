@@ -5,8 +5,11 @@ services:
     restart: always
     environment:
       POSTGRES_DB: perfil_db
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: h2
+      POSTGRES_PASSWORD: h2
+      #POSTGRES_DB: perfil_db
+      #POSTGRES_USER: postgres
+      #POSTGRES_PASSWORD: postgres
     ports:
       - "5432:5432"
     volumes:
