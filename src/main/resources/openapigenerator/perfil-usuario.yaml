@@ -128,7 +128,6 @@ components:
     PerfilUsuarioRequest:
       type: object
       required:
-        - id
         - nome
         - email
         - profissao
@@ -138,10 +137,6 @@ components:
         - caminhoImagem
         - bio
       properties:
-        id:
-          type: string
-          format: uuid
-          description: Identificador único de usuário
         nome:
           type: string
           description: Nome do usuário
@@ -153,7 +148,7 @@ components:
           description: Profissão do usuário
         idade:
           type: integer
-          format: int64
+          format: int32
         formacaoAcademica:
           type: string
         codigo:
@@ -176,7 +171,7 @@ components:
           description: Profissão do usuário
         idade:
           type: integer
-          format: int64
+          format: int32
         formacaoAcademica:
           type: string
         codigo:
