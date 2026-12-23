@@ -10,6 +10,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 /**
  * @author Regis Michael
  * @since 2025-10-12
@@ -23,8 +25,8 @@ import lombok.NoArgsConstructor;
 @Table(name = "perfil_usuario")
 public class PerfilUsuario {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     @Column(name = "nome", nullable = false, length = 255)
     private String nome;
