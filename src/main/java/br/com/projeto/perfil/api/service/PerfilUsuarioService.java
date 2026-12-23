@@ -53,7 +53,7 @@ public class PerfilUsuarioService {
     public void delete(UUID id){ perfilUsuarioRepository.deleteById(id);}
 
     public void verifyPerfil(PerfilUsuario updated, PerfilUsuario update) {
-        updated.getNome()
+
 
     }
 }
